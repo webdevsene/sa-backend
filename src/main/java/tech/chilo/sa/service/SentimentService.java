@@ -3,6 +3,7 @@ package tech.chilo.sa.service;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tech.chilo.sa.dto.SentimentRequestDto;
 import tech.chilo.sa.entites.Client;
 import tech.chilo.sa.entites.Sentiment;
@@ -61,6 +62,7 @@ public class SentimentService {
         this.sentimentRepository.deleteById(id);
     }
 
+    @Transactional
     public void analyzeSentiment(SentimentRequestDto request) {
 
         String email = request.getClientEmail();
@@ -70,8 +72,14 @@ public class SentimentService {
         Client client = clientRepository.findByEmail(email);
 
         if (client == null) {
-            log.warn("Client non trouvé pour l'email: " + email);
-            throw new RuntimeException("Client non trouvé pour l'email: " + email);
+            log.info("Client non trouvé pour l'email {} , veuiller cree le ",  email);
+            // throw new RuntimeException("Client non trouvé pour l'email: " + email);
+
+            // creer le client
+            client = new Client();
+            client.setEmail(email);
+            client = clientRepository.save(client);
+
         }
 
         // Sauvegarde en base de données
@@ -92,7 +100,7 @@ public class SentimentService {
         }
 
         // Détection de tendances négatives et alerte si nécessaire
-        if (request.getSentimentType().equals("NEGATIVE")) {
+        if (request.getSentimentType().equals("NEGATIF")) {
             checkNegativePattern(client);
         }
 

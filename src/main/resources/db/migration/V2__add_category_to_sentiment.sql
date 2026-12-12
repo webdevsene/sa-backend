@@ -1,1 +1,2 @@
-ALTER TABLE sentiment ADD COLUMN category VARCHAR(255);
+ALTER TABLE sentiment
+    ADD COLUMN IF NOT EXISTS category VARCHAR(255);

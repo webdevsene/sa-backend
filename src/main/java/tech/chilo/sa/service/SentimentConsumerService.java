@@ -26,7 +26,7 @@ public class SentimentConsumerService {
         sentimentService.analyzeSentiment(sentiment);
 
         // Exemple de logique métier
-        if (sentiment.getSentimentType().equals("POSITIVE")) {
+        if (sentiment.getSentimentType().equals("POSITIF")) {
             log.info("Sentiment positif détecté! Envoyons une récompense virtuelle.");
         }
     }

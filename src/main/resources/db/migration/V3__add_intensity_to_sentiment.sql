@@ -1,1 +1,2 @@
-ALTER TABLE sentiment ADD COLUMN intensity INTEGER;
+ALTER TABLE sentiment
+    ADD COLUMN IF NOT EXISTS intensity INTEGER;

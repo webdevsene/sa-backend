@@ -35,6 +35,21 @@ services:
     networks:
       - homeland  # <-- Ajoutez cette ligne
 
+  # ====================== Nouvelle base pour l'autre microservice ======================
+  dadb:
+    image: postgres:${POSTGRES_VERSION:-15}-alpine
+    container_name: da-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB2:-da}           # Tu peux définir dans .env
+      POSTGRES_USER: ${POSTGRES_USER:-app}        # Même user ou un autre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
+    ports:
+      - "5438:5432"                               # Port externe différent
+    volumes:
+      - database_data2:/var/lib/postgresql/data
+    networks:
+      - homeland
+
   adminer:
     image: adminer
     restart: always
@@ -49,6 +64,7 @@ services:
 volumes:
   ###> doctrine/doctrine-bundle ###
   database_data:
+  database_data2:          # ← Important : volume séparé pour la base da
 ###< doctrine/doctrine-bundle ###
 
 networks:
